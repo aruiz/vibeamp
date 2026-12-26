@@ -5,7 +5,7 @@
   <requires lib="gtk" version="4.14"/>
   <template class="VibeampWindow" parent="GtkApplicationWindow">
     <property name="title">Vibeamp</property>
-    <property name="icon-name">org.vibeamp.Vibeamp</property>
+    <property name="icon-name">io.github.aruiz.Vibeamp</property>
     <property name="decorated">False</property>
     <property name="resizable">False</property>
     <style>

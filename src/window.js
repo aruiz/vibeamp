@@ -13,7 +13,7 @@ import {formatTime, Track} from './playlist.js';
 import {settings, theme} from './theme.js';
 import './widgets.js';
 
-const ui = name => `resource:///org/vibeamp/Vibeamp/ui/${name}.ui`;
+const ui = name => `resource:///io/github/aruiz/Vibeamp/ui/${name}.ui`;
 
 function boundAdjustment(key, lower, upper, step) {
     const adjustment = new Gtk.Adjustment({lower, upper, step_increment: step});

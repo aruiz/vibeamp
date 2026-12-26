@@ -63,9 +63,9 @@ export const Application = GObject.registerClass({
 }, class Application extends Gtk.Application {
     constructor() {
         super({
-            application_id: 'org.vibeamp.Vibeamp',
+            application_id: 'io.github.aruiz.Vibeamp',
             flags: Gio.ApplicationFlags.HANDLES_OPEN,
-            resource_base_path: '/org/vibeamp/Vibeamp',
+            resource_base_path: '/io/github/aruiz/Vibeamp',
         });
     }
 
@@ -463,7 +463,7 @@ export const Application = GObject.registerClass({
             'cycle-visualizer': () => settings.set_string('visualizer',
                 {spectrum: 'oscilloscope', oscilloscope: 'off', off: 'spectrum'}[settings.get_string('visualizer')]),
             'about': () => {
-                const builder = Gtk.Builder.new_from_resource('/org/vibeamp/Vibeamp/ui/about-dialog.ui');
+                const builder = Gtk.Builder.new_from_resource('/io/github/aruiz/Vibeamp/ui/about-dialog.ui');
                 const about = builder.get_object('about');
                 about.transient_for = this._window;
                 about.present();

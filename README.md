@@ -24,11 +24,11 @@ Needs `flatpak-builder` (or `org.flatpak.Builder` from Flathub, run with
 `flatpak run org.flatpak.Builder` in its place) and the Flathub remote:
 
     flatpak-builder --user --install --force-clean --install-deps-from=flathub \
-        _flatpak build-aux/org.vibeamp.Vibeamp.yaml
-    flatpak run org.vibeamp.Vibeamp
+        _flatpak build-aux/io.github.aruiz.Vibeamp.yaml
+    flatpak run io.github.aruiz.Vibeamp
 
 The sandbox can read your Music folder. Files elsewhere are opened through the file
-chooser. Skins are kept in `~/.var/app/org.vibeamp.Vibeamp/data/vibeamp/skins`.
+chooser. Skins are kept in `~/.var/app/io.github.aruiz.Vibeamp/data/vibeamp/skins`.
 
 ## Skins
 

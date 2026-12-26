@@ -6,7 +6,7 @@
   <object class="GtkAboutDialog" id="about">
     <property name="program-name">Vibeamp</property>
     <property name="version">@VERSION@</property>
-    <property name="logo-icon-name">org.vibeamp.Vibeamp</property>
+    <property name="logo-icon-name">io.github.aruiz.Vibeamp</property>
     <property name="comments">It really whips the LLM's ass.
 
 A small music player that wears classic skins.

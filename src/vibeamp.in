@@ -6,15 +6,15 @@ import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import System from 'system';
 
-GLib.set_prgname('org.vibeamp.Vibeamp');
+GLib.set_prgname('io.github.aruiz.Vibeamp');
 GLib.set_application_name('Vibeamp');
 
 // `meson devenv` points this at the build directory.
 const build = GLib.getenv('VIBEAMP_BUILD_DIR');
 for (const part of ['data', 'src']) {
     const directory = build ? `${build}/${part}` : '@pkgdatadir@';
-    Gio.resources_register(Gio.Resource.load(`${directory}/org.vibeamp.Vibeamp.${part}.gresource`));
+    Gio.resources_register(Gio.Resource.load(`${directory}/io.github.aruiz.Vibeamp.${part}.gresource`));
 }
 
-const {main} = await import('resource:///org/vibeamp/Vibeamp/js/main.js');
+const {main} = await import('resource:///io/github/aruiz/Vibeamp/js/main.js');
 System.exit(await main([System.programInvocationName, ...ARGV]));

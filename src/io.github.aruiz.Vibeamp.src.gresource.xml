@@ -2,7 +2,7 @@
 <!-- SPDX-FileCopyrightText: 2026 Alberto Ruiz <aruiz@gnome.org>
      SPDX-License-Identifier: GPL-2.0-only -->
 <gresources>
-  <gresource prefix="/org/vibeamp/Vibeamp/js">
+  <gresource prefix="/io/github/aruiz/Vibeamp/js">
     <file>application.js</file>
     <file>defaultSkin.js</file>
     <file>image.js</file>

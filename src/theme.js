@@ -13,7 +13,7 @@ import Gtk from 'gi://Gtk';
 import {FONT_ROWS} from './defaultSkin.js';
 import {Skin} from './skin.js';
 
-export const settings = new Gio.Settings({schema_id: 'org.vibeamp.Vibeamp'});
+export const settings = new Gio.Settings({schema_id: 'io.github.aruiz.Vibeamp'});
 
 export const rect = (x, y, w, h) => new Graphene.Rect().init(x, y, w, h);
 
@@ -56,7 +56,7 @@ const Theme = GObject.registerClass({
 
     attach(display) {
         const base = new Gtk.CssProvider();
-        base.load_from_resource('/org/vibeamp/Vibeamp/style.css');
+        base.load_from_resource('/io/github/aruiz/Vibeamp/style.css');
         Gtk.StyleContext.add_provider_for_display(display, base,
             Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);
         Gtk.StyleContext.add_provider_for_display(display, this._css,

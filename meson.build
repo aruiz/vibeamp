@@ -8,7 +8,7 @@ project('vibeamp',
 )
 
 gnome = import('gnome')
-app_id = 'org.vibeamp.Vibeamp'
+app_id = 'io.github.aruiz.Vibeamp'
 prefix = get_option('prefix')
 bindir = prefix / get_option('bindir')
 datadir = prefix / get_option('datadir')

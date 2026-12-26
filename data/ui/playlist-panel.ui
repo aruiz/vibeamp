@@ -54,7 +54,7 @@
               <object class="GtkListView" id="list">
                 <property name="factory">
                   <object class="GtkBuilderListItemFactory">
-                    <property name="resource">/org/vibeamp/Vibeamp/ui/playlist-item.ui</property>
+                    <property name="resource">/io/github/aruiz/Vibeamp/ui/playlist-item.ui</property>
                   </object>
                 </property>
                 <style>
