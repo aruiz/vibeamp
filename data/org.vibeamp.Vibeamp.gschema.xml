@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.vibeamp.Vibeamp" path="/org/vibeamp/Vibeamp/">
+    <key name="skin" type="s"><default>''</default><summary>Path of the active skin; empty for the built-in one</summary></key>
+    <key name="scale" type="i"><range min="1" max="4"/><default>2</default><summary>Size of a skin pixel</summary></key>
+    <key name="volume" type="d"><range min="0" max="100"/><default>80</default><summary>Volume in percent</summary></key>
+    <key name="balance" type="d"><range min="-100" max="100"/><default>0</default><summary>Balance, negative for left</summary></key>
+    <key name="shuffle" type="b"><default>false</default><summary>Play in random order</summary></key>
+    <key name="repeat" type="b"><default>false</default><summary>Start again after the last track</summary></key>
+    <key name="time-remaining" type="b"><default>false</default><summary>Show the remaining time</summary></key>
+    <key name="visualizer" type="s">
+      <choices><choice value="spectrum"/><choice value="oscilloscope"/><choice value="off"/></choices>
+      <default>'spectrum'</default><summary>Visualization</summary>
+    </key>
+    <key name="equalizer-enabled" type="b"><default>false</default><summary>Apply the equalizer</summary></key>
+    <key name="preamp" type="d"><range min="-12" max="12"/><default>0</default><summary>Equalizer preamp in dB</summary></key>
+    <key name="equalizer-bands" type="ad"><default>[0,0,0,0,0,0,0,0,0,0]</default><summary>Gain of each band in dB</summary></key>
+    <key name="show-equalizer" type="b"><default>true</default><summary>Show the equalizer</summary></key>
+    <key name="show-playlist" type="b"><default>true</default><summary>Show the playlist</summary></key>
+    <key name="main-shaded" type="b"><default>false</default><summary>Roll up the main panel</summary></key>
+    <key name="playlist-shaded" type="b"><default>false</default><summary>Roll up the playlist</summary></key>
+    <key name="playlist-width" type="i"><range min="275" max="2000"/><default>275</default><summary>Playlist width in skin pixels</summary></key>
+    <key name="playlist-height" type="i"><range min="116" max="2000"/><default>174</default><summary>Playlist height in skin pixels</summary></key>
+  </schema>
+</schemalist>

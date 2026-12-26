@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.14"/>
+  <template class="VibeampWindow" parent="GtkApplicationWindow">
+    <property name="title">Vibeamp</property>
+    <property name="icon-name">org.vibeamp.Vibeamp</property>
+    <property name="decorated">False</property>
+    <property name="resizable">False</property>
+    <style>
+      <class name="vibeamp"/>
+    </style>
+    <child>
+      <object class="GtkBox">
+        <property name="orientation">vertical</property>
+        <child>
+          <object class="VibeampMainPanel" id="main"/>
+        </child>
+        <child>
+          <object class="VibeampEqualizerPanel" id="equalizer"/>
+        </child>
+        <child>
+          <object class="VibeampPlaylistPanel" id="playlist"/>
+        </child>
+        <child>
+          <object class="GtkShortcutController">
+            <child>
+              <object class="GtkShortcut">
+                <property name="trigger">x</property>
+                <property name="action">action(app.play)</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcut">
+                <property name="trigger">c</property>
+                <property name="action">action(app.pause)</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcut">
+                <property name="trigger">v</property>
+                <property name="action">action(app.stop)</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcut">
+                <property name="trigger">b</property>
+                <property name="action">action(app.next)</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcut">
+                <property name="trigger">z</property>
+                <property name="action">action(app.previous)</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcut">
+                <property name="trigger">l</property>
+                <property name="action">action(app.open-files)</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcut">
+                <property name="trigger">&lt;Shift&gt;l</property>
+                <property name="action">action(app.open-folder)</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcut">
+                <property name="trigger">&lt;Control&gt;l</property>
+                <property name="action">action(app.open-location)</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcut">
+                <property name="trigger">s</property>
+                <property name="action">action(app.shuffle)</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcut">
+                <property name="trigger">r</property>
+                <property name="action">action(app.repeat)</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcut">
+                <property name="trigger">Left</property>
+                <property name="action">action(app.seek-by)</property>
+                <property name="arguments">-5</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcut">
+                <property name="trigger">Right</property>
+                <property name="action">action(app.seek-by)</property>
+                <property name="arguments">5</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcut">
+                <property name="trigger">Up</property>
+                <property name="action">action(app.volume-by)</property>
+                <property name="arguments">2</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcut">
+                <property name="trigger">Down</property>
+                <property name="action">action(app.volume-by)</property>
+                <property name="arguments">-2</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcut">
+                <property name="trigger">&lt;Control&gt;t</property>
+                <property name="action">action(app.time-remaining)</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcut">
+                <property name="trigger">&lt;Control&gt;d</property>
+                <property name="action">action(app.double-size)</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcut">
+                <property name="trigger">&lt;Control&gt;w</property>
+                <property name="action">action(app.main-shaded)</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcut">
+                <property name="trigger">&lt;Alt&gt;g</property>
+                <property name="action">action(app.show-equalizer)</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcut">
+                <property name="trigger">&lt;Alt&gt;e</property>
+                <property name="action">action(app.show-playlist)</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcut">
+                <property name="trigger">&lt;Alt&gt;s</property>
+                <property name="action">action(app.load-skin)</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcut">
+                <property name="trigger">F1</property>
+                <property name="action">action(app.about)</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcut">
+                <property name="trigger">&lt;Control&gt;q</property>
+                <property name="action">action(app.quit)</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcut">
+                <property name="trigger">Delete</property>
+                <property name="action">action(playlist.remove)</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcut">
+                <property name="trigger">&lt;Control&gt;Delete</property>
+                <property name="action">action(playlist.crop)</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcut">
+                <property name="trigger">&lt;Control&gt;i</property>
+                <property name="action">action(playlist.select-invert)</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcut">
+                <property name="trigger">&lt;Control&gt;s</property>
+                <property name="action">action(playlist.save)</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcut">
+                <property name="trigger">&lt;Alt&gt;Up</property>
+                <property name="action">action(playlist.move)</property>
+                <property name="arguments">-1</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcut">
+                <property name="trigger">&lt;Alt&gt;Down</property>
+                <property name="action">action(playlist.move)</property>
+                <property name="arguments">1</property>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+  </template>
+</interface>

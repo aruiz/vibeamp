@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.14"/>
+  <object class="GtkAboutDialog" id="about">
+    <property name="program-name">Vibeamp</property>
+    <property name="version">@VERSION@</property>
+    <property name="logo-icon-name">org.vibeamp.Vibeamp</property>
+    <property name="comments">A small music player that wears classic skins.
+Not affiliated with Winamp.</property>
+    <property name="license-type">gpl-3-0</property>
+    <property name="modal">True</property>
+  </object>
+</interface>

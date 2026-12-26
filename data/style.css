@@ -1,0 +1,13 @@
+window.vibeamp {
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+button.skinned {
+  all: unset;
+}
+
+.playlist-view > row {
+  outline-offset: -1px;
+}

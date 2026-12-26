@@ -1,0 +1,664 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.14"/>
+  <template class="VibeampMainPanel" parent="GtkBox">
+    <property name="orientation">vertical</property>
+    <child>
+      <object class="VibeampSkinPanel" id="full">
+        <property name="background">main</property>
+        <property name="region">normal</property>
+        <property name="title-action">app.main-shaded</property>
+        <property name="menu">main_menu</property>
+        <child>
+          <object class="VibeampSkinButton">
+            <property name="sprite">menu</property>
+            <property name="menu">main_menu</property>
+            <layout>
+              <property name="x">6</property>
+              <property name="y">3</property>
+              <property name="width">9</property>
+              <property name="height">9</property>
+            </layout>
+            <accessibility>
+              <property name="label">Menu</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinButton">
+            <property name="sprite">minimize</property>
+            <property name="action-name">win.minimize</property>
+            <layout>
+              <property name="x">244</property>
+              <property name="y">3</property>
+              <property name="width">9</property>
+              <property name="height">9</property>
+            </layout>
+            <accessibility>
+              <property name="label">Minimize</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinButton">
+            <property name="sprite">shade</property>
+            <property name="action-name">app.main-shaded</property>
+            <layout>
+              <property name="x">254</property>
+              <property name="y">3</property>
+              <property name="width">9</property>
+              <property name="height">9</property>
+            </layout>
+            <accessibility>
+              <property name="label">Shade</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinButton">
+            <property name="sprite">close</property>
+            <property name="action-name">app.quit</property>
+            <layout>
+              <property name="x">264</property>
+              <property name="y">3</property>
+              <property name="width">9</property>
+              <property name="height">9</property>
+            </layout>
+            <accessibility>
+              <property name="label">Close</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinButton">
+            <property name="menu">main_menu</property>
+            <layout>
+              <property name="x">10</property>
+              <property name="y">24</property>
+              <property name="width">8</property>
+              <property name="height">9</property>
+            </layout>
+            <accessibility>
+              <property name="label">Options</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinButton">
+            <property name="action-name">app.double-size</property>
+            <layout>
+              <property name="x">10</property>
+              <property name="y">47</property>
+              <property name="width">8</property>
+              <property name="height">8</property>
+            </layout>
+            <accessibility>
+              <property name="label">Double size</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinButton">
+            <property name="action-name">app.cycle-visualizer</property>
+            <layout>
+              <property name="x">10</property>
+              <property name="y">55</property>
+              <property name="width">8</property>
+              <property name="height">8</property>
+            </layout>
+            <accessibility>
+              <property name="label">Next visualization</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinIndicator" id="play_state">
+            <layout>
+              <property name="x">26</property>
+              <property name="y">28</property>
+              <property name="width">9</property>
+              <property name="height">9</property>
+            </layout>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinButton">
+            <property name="action-name">app.time-remaining</property>
+            <layout>
+              <property name="x">36</property>
+              <property name="y">26</property>
+              <property name="width">63</property>
+              <property name="height">13</property>
+            </layout>
+            <accessibility>
+              <property name="label">Toggle remaining time</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinClock" id="clock">
+            <property name="can-target">False</property>
+            <layout>
+              <property name="x">36</property>
+              <property name="y">26</property>
+              <property name="width">63</property>
+              <property name="height">13</property>
+            </layout>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinButton">
+            <property name="action-name">app.cycle-visualizer</property>
+            <layout>
+              <property name="x">24</property>
+              <property name="y">43</property>
+              <property name="width">76</property>
+              <property name="height">16</property>
+            </layout>
+            <accessibility>
+              <property name="label">Next visualization</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinVisualizer" id="visualizer">
+            <property name="can-target">False</property>
+            <layout>
+              <property name="x">24</property>
+              <property name="y">43</property>
+              <property name="width">76</property>
+              <property name="height">16</property>
+            </layout>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinText" id="marquee">
+            <property name="scroll">True</property>
+            <property name="can-target">False</property>
+            <layout>
+              <property name="x">111</property>
+              <property name="y">27</property>
+              <property name="width">154</property>
+              <property name="height">6</property>
+            </layout>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinText" id="bitrate">
+            <property name="can-target">False</property>
+            <layout>
+              <property name="x">111</property>
+              <property name="y">43</property>
+              <property name="width">15</property>
+              <property name="height">6</property>
+            </layout>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinText" id="sample_rate">
+            <property name="can-target">False</property>
+            <layout>
+              <property name="x">156</property>
+              <property name="y">43</property>
+              <property name="width">10</property>
+              <property name="height">6</property>
+            </layout>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinIndicator" id="channels">
+            <property name="value">none</property>
+            <property name="can-target">False</property>
+            <layout>
+              <property name="x">212</property>
+              <property name="y">41</property>
+              <property name="width">56</property>
+              <property name="height">12</property>
+            </layout>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinSlider" id="volume">
+            <property name="kind">volume</property>
+            <layout>
+              <property name="x">107</property>
+              <property name="y">57</property>
+              <property name="width">68</property>
+              <property name="height">13</property>
+            </layout>
+            <accessibility>
+              <property name="label">Volume</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinSlider" id="balance">
+            <property name="kind">balance</property>
+            <layout>
+              <property name="x">177</property>
+              <property name="y">57</property>
+              <property name="width">38</property>
+              <property name="height">13</property>
+            </layout>
+            <accessibility>
+              <property name="label">Balance</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinToggle">
+            <property name="sprite">equalizer</property>
+            <property name="action-name">app.show-equalizer</property>
+            <layout>
+              <property name="x">219</property>
+              <property name="y">58</property>
+              <property name="width">23</property>
+              <property name="height">12</property>
+            </layout>
+            <accessibility>
+              <property name="label">Equalizer</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinToggle">
+            <property name="sprite">playlist</property>
+            <property name="action-name">app.show-playlist</property>
+            <layout>
+              <property name="x">242</property>
+              <property name="y">58</property>
+              <property name="width">23</property>
+              <property name="height">12</property>
+            </layout>
+            <accessibility>
+              <property name="label">Playlist</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinSlider" id="position">
+            <property name="kind">position</property>
+            <layout>
+              <property name="x">16</property>
+              <property name="y">72</property>
+              <property name="width">248</property>
+              <property name="height">10</property>
+            </layout>
+            <accessibility>
+              <property name="label">Position</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinButton">
+            <property name="sprite">previous</property>
+            <property name="action-name">app.previous</property>
+            <layout>
+              <property name="x">16</property>
+              <property name="y">88</property>
+              <property name="width">23</property>
+              <property name="height">18</property>
+            </layout>
+            <accessibility>
+              <property name="label">Previous</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinButton">
+            <property name="sprite">play</property>
+            <property name="action-name">app.play</property>
+            <layout>
+              <property name="x">39</property>
+              <property name="y">88</property>
+              <property name="width">23</property>
+              <property name="height">18</property>
+            </layout>
+            <accessibility>
+              <property name="label">Play</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinButton">
+            <property name="sprite">pause</property>
+            <property name="action-name">app.pause</property>
+            <layout>
+              <property name="x">62</property>
+              <property name="y">88</property>
+              <property name="width">23</property>
+              <property name="height">18</property>
+            </layout>
+            <accessibility>
+              <property name="label">Pause</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinButton">
+            <property name="sprite">stop</property>
+            <property name="action-name">app.stop</property>
+            <layout>
+              <property name="x">85</property>
+              <property name="y">88</property>
+              <property name="width">23</property>
+              <property name="height">18</property>
+            </layout>
+            <accessibility>
+              <property name="label">Stop</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinButton">
+            <property name="sprite">next</property>
+            <property name="action-name">app.next</property>
+            <layout>
+              <property name="x">108</property>
+              <property name="y">88</property>
+              <property name="width">22</property>
+              <property name="height">18</property>
+            </layout>
+            <accessibility>
+              <property name="label">Next</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinButton">
+            <property name="sprite">eject</property>
+            <property name="action-name">app.open-files</property>
+            <layout>
+              <property name="x">136</property>
+              <property name="y">89</property>
+              <property name="width">22</property>
+              <property name="height">16</property>
+            </layout>
+            <accessibility>
+              <property name="label">Open files</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinToggle">
+            <property name="sprite">shuffle</property>
+            <property name="action-name">app.shuffle</property>
+            <layout>
+              <property name="x">164</property>
+              <property name="y">89</property>
+              <property name="width">47</property>
+              <property name="height">15</property>
+            </layout>
+            <accessibility>
+              <property name="label">Shuffle</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinToggle">
+            <property name="sprite">repeat</property>
+            <property name="action-name">app.repeat</property>
+            <layout>
+              <property name="x">210</property>
+              <property name="y">89</property>
+              <property name="width">28</property>
+              <property name="height">15</property>
+            </layout>
+            <accessibility>
+              <property name="label">Repeat</property>
+            </accessibility>
+          </object>
+        </child>
+      </object>
+    </child>
+    <child>
+      <object class="VibeampSkinPanel" id="shade">
+        <property name="background">main-shade</property>
+        <property name="region">windowshade</property>
+        <property name="base-height">14</property>
+        <property name="visible">False</property>
+        <property name="title-action">app.main-shaded</property>
+        <property name="menu">main_menu</property>
+        <child>
+          <object class="VibeampSkinButton">
+            <property name="sprite">menu</property>
+            <property name="menu">main_menu</property>
+            <layout>
+              <property name="x">6</property>
+              <property name="y">3</property>
+              <property name="width">9</property>
+              <property name="height">9</property>
+            </layout>
+            <accessibility>
+              <property name="label">Menu</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinButton">
+            <property name="sprite">minimize</property>
+            <property name="action-name">win.minimize</property>
+            <layout>
+              <property name="x">244</property>
+              <property name="y">3</property>
+              <property name="width">9</property>
+              <property name="height">9</property>
+            </layout>
+            <accessibility>
+              <property name="label">Minimize</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinButton">
+            <property name="sprite">unshade</property>
+            <property name="action-name">app.main-shaded</property>
+            <layout>
+              <property name="x">254</property>
+              <property name="y">3</property>
+              <property name="width">9</property>
+              <property name="height">9</property>
+            </layout>
+            <accessibility>
+              <property name="label">Unshade</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinButton">
+            <property name="sprite">close</property>
+            <property name="action-name">app.quit</property>
+            <layout>
+              <property name="x">264</property>
+              <property name="y">3</property>
+              <property name="width">9</property>
+              <property name="height">9</property>
+            </layout>
+            <accessibility>
+              <property name="label">Close</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinVisualizer" id="shade_visualizer">
+            <property name="can-target">False</property>
+            <layout>
+              <property name="x">79</property>
+              <property name="y">5</property>
+              <property name="width">38</property>
+              <property name="height">5</property>
+            </layout>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinText" id="shade_minutes">
+            <property name="can-target">False</property>
+            <layout>
+              <property name="x">133</property>
+              <property name="y">4</property>
+              <property name="width">10</property>
+              <property name="height">6</property>
+            </layout>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinText" id="shade_seconds">
+            <property name="can-target">False</property>
+            <layout>
+              <property name="x">147</property>
+              <property name="y">4</property>
+              <property name="width">10</property>
+              <property name="height">6</property>
+            </layout>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinSlider" id="shade_position">
+            <property name="kind">position-shade</property>
+            <layout>
+              <property name="x">226</property>
+              <property name="y">4</property>
+              <property name="width">17</property>
+              <property name="height">7</property>
+            </layout>
+            <accessibility>
+              <property name="label">Position</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinButton">
+            <property name="action-name">app.previous</property>
+            <layout>
+              <property name="x">169</property>
+              <property name="y">2</property>
+              <property name="width">8</property>
+              <property name="height">10</property>
+            </layout>
+            <accessibility>
+              <property name="label">Previous</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinButton">
+            <property name="action-name">app.play</property>
+            <layout>
+              <property name="x">177</property>
+              <property name="y">2</property>
+              <property name="width">10</property>
+              <property name="height">10</property>
+            </layout>
+            <accessibility>
+              <property name="label">Play</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinButton">
+            <property name="action-name">app.pause</property>
+            <layout>
+              <property name="x">187</property>
+              <property name="y">2</property>
+              <property name="width">10</property>
+              <property name="height">10</property>
+            </layout>
+            <accessibility>
+              <property name="label">Pause</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinButton">
+            <property name="action-name">app.stop</property>
+            <layout>
+              <property name="x">197</property>
+              <property name="y">2</property>
+              <property name="width">9</property>
+              <property name="height">10</property>
+            </layout>
+            <accessibility>
+              <property name="label">Stop</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinButton">
+            <property name="action-name">app.next</property>
+            <layout>
+              <property name="x">206</property>
+              <property name="y">2</property>
+              <property name="width">9</property>
+              <property name="height">10</property>
+            </layout>
+            <accessibility>
+              <property name="label">Next</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinButton">
+            <property name="action-name">app.open-files</property>
+            <layout>
+              <property name="x">215</property>
+              <property name="y">2</property>
+              <property name="width">10</property>
+              <property name="height">10</property>
+            </layout>
+            <accessibility>
+              <property name="label">Open files</property>
+            </accessibility>
+          </object>
+        </child>
+      </object>
+    </child>
+  </template>
+  <menu id="main_menu">
+    <section>
+      <submenu>
+        <attribute name="label">Open</attribute>
+        <item><attribute name="label">Files…</attribute><attribute name="action">app.open-files</attribute></item>
+        <item><attribute name="label">Folder…</attribute><attribute name="action">app.open-folder</attribute></item>
+        <item><attribute name="label">Location…</attribute><attribute name="action">app.open-location</attribute></item>
+      </submenu>
+      <submenu>
+        <attribute name="label">Skins</attribute>
+        <section>
+          <item><attribute name="label">Vibeamp (built in)</attribute><attribute name="action">app.skin</attribute><attribute name="target"></attribute></item>
+        </section>
+        <section id="skins_section"/>
+        <section>
+          <item><attribute name="label">Load Skin…</attribute><attribute name="action">app.load-skin</attribute></item>
+          <item><attribute name="label">Open Skins Folder</attribute><attribute name="action">app.skins-folder</attribute></item>
+          <item><attribute name="label">Get More Skins</attribute><attribute name="action">app.get-skins</attribute></item>
+        </section>
+      </submenu>
+    </section>
+    <section>
+      <item><attribute name="label">Equalizer</attribute><attribute name="action">app.show-equalizer</attribute></item>
+      <item><attribute name="label">Playlist</attribute><attribute name="action">app.show-playlist</attribute></item>
+      <item><attribute name="label">Shuffle</attribute><attribute name="action">app.shuffle</attribute></item>
+      <item><attribute name="label">Repeat</attribute><attribute name="action">app.repeat</attribute></item>
+      <item><attribute name="label">Time Remaining</attribute><attribute name="action">app.time-remaining</attribute></item>
+    </section>
+    <section>
+      <submenu>
+        <attribute name="label">Visualization</attribute>
+        <item><attribute name="label">Spectrum Analyser</attribute><attribute name="action">app.visualizer</attribute><attribute name="target">spectrum</attribute></item>
+        <item><attribute name="label">Oscilloscope</attribute><attribute name="action">app.visualizer</attribute><attribute name="target">oscilloscope</attribute></item>
+        <item><attribute name="label">Off</attribute><attribute name="action">app.visualizer</attribute><attribute name="target">off</attribute></item>
+      </submenu>
+      <submenu>
+        <attribute name="label">Size</attribute>
+        <item><attribute name="label">1×</attribute><attribute name="action">app.scale</attribute><attribute name="target" type="i">1</attribute></item>
+        <item><attribute name="label">2×</attribute><attribute name="action">app.scale</attribute><attribute name="target" type="i">2</attribute></item>
+        <item><attribute name="label">3×</attribute><attribute name="action">app.scale</attribute><attribute name="target" type="i">3</attribute></item>
+        <item><attribute name="label">4×</attribute><attribute name="action">app.scale</attribute><attribute name="target" type="i">4</attribute></item>
+      </submenu>
+    </section>
+    <section>
+      <item><attribute name="label">About Vibeamp</attribute><attribute name="action">app.about</attribute></item>
+      <item><attribute name="label">Quit</attribute><attribute name="action">app.quit</attribute></item>
+    </section>
+  </menu>
+</interface>

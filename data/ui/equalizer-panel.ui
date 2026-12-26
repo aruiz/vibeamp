@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.14"/>
+  <template class="VibeampEqualizerPanel" parent="GtkBox">
+    <property name="orientation">vertical</property>
+    <child>
+      <object class="VibeampSkinPanel" id="panel">
+        <property name="background">equalizer</property>
+        <property name="region">equalizer</property>
+        <child>
+          <object class="VibeampSkinButton">
+            <property name="sprite">eq-close</property>
+            <property name="action-name">app.show-equalizer</property>
+            <layout>
+              <property name="x">264</property>
+              <property name="y">3</property>
+              <property name="width">9</property>
+              <property name="height">9</property>
+            </layout>
+            <accessibility>
+              <property name="label">Close equalizer</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinToggle">
+            <property name="sprite">eq-on</property>
+            <property name="action-name">app.equalizer-enabled</property>
+            <layout>
+              <property name="x">14</property>
+              <property name="y">18</property>
+              <property name="width">26</property>
+              <property name="height">12</property>
+            </layout>
+            <accessibility>
+              <property name="label">Equalizer on</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinButton">
+            <property name="sprite">eq-auto</property>
+            <property name="sensitive">False</property>
+            <layout>
+              <property name="x">40</property>
+              <property name="y">18</property>
+              <property name="width">32</property>
+              <property name="height">12</property>
+            </layout>
+            <accessibility>
+              <property name="label">Automatic presets</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinButton">
+            <property name="sprite">eq-presets</property>
+            <property name="menu">presets_menu</property>
+            <layout>
+              <property name="x">217</property>
+              <property name="y">18</property>
+              <property name="width">44</property>
+              <property name="height">12</property>
+            </layout>
+            <accessibility>
+              <property name="label">Presets</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinGraph">
+            <property name="can-target">False</property>
+            <layout>
+              <property name="x">86</property>
+              <property name="y">17</property>
+              <property name="width">113</property>
+              <property name="height">19</property>
+            </layout>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinSlider" id="preamp">
+            <property name="kind">equalizer</property>
+            <layout>
+              <property name="x">21</property>
+              <property name="y">38</property>
+              <property name="width">14</property>
+              <property name="height">63</property>
+            </layout>
+            <accessibility>
+              <property name="label">Preamp</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinSlider" id="band0">
+            <property name="kind">equalizer</property>
+            <layout>
+              <property name="x">78</property>
+              <property name="y">38</property>
+              <property name="width">14</property>
+              <property name="height">63</property>
+            </layout>
+            <accessibility>
+              <property name="label">60 Hz</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinSlider" id="band1">
+            <property name="kind">equalizer</property>
+            <layout>
+              <property name="x">96</property>
+              <property name="y">38</property>
+              <property name="width">14</property>
+              <property name="height">63</property>
+            </layout>
+            <accessibility>
+              <property name="label">170 Hz</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinSlider" id="band2">
+            <property name="kind">equalizer</property>
+            <layout>
+              <property name="x">114</property>
+              <property name="y">38</property>
+              <property name="width">14</property>
+              <property name="height">63</property>
+            </layout>
+            <accessibility>
+              <property name="label">310 Hz</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinSlider" id="band3">
+            <property name="kind">equalizer</property>
+            <layout>
+              <property name="x">132</property>
+              <property name="y">38</property>
+              <property name="width">14</property>
+              <property name="height">63</property>
+            </layout>
+            <accessibility>
+              <property name="label">600 Hz</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinSlider" id="band4">
+            <property name="kind">equalizer</property>
+            <layout>
+              <property name="x">150</property>
+              <property name="y">38</property>
+              <property name="width">14</property>
+              <property name="height">63</property>
+            </layout>
+            <accessibility>
+              <property name="label">1 kHz</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinSlider" id="band5">
+            <property name="kind">equalizer</property>
+            <layout>
+              <property name="x">168</property>
+              <property name="y">38</property>
+              <property name="width">14</property>
+              <property name="height">63</property>
+            </layout>
+            <accessibility>
+              <property name="label">3 kHz</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinSlider" id="band6">
+            <property name="kind">equalizer</property>
+            <layout>
+              <property name="x">186</property>
+              <property name="y">38</property>
+              <property name="width">14</property>
+              <property name="height">63</property>
+            </layout>
+            <accessibility>
+              <property name="label">6 kHz</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinSlider" id="band7">
+            <property name="kind">equalizer</property>
+            <layout>
+              <property name="x">204</property>
+              <property name="y">38</property>
+              <property name="width">14</property>
+              <property name="height">63</property>
+            </layout>
+            <accessibility>
+              <property name="label">12 kHz</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinSlider" id="band8">
+            <property name="kind">equalizer</property>
+            <layout>
+              <property name="x">222</property>
+              <property name="y">38</property>
+              <property name="width">14</property>
+              <property name="height">63</property>
+            </layout>
+            <accessibility>
+              <property name="label">14 kHz</property>
+            </accessibility>
+          </object>
+        </child>
+        <child>
+          <object class="VibeampSkinSlider" id="band9">
+            <property name="kind">equalizer</property>
+            <layout>
+              <property name="x">240</property>
+              <property name="y">38</property>
+              <property name="width">14</property>
+              <property name="height">63</property>
+            </layout>
+            <accessibility>
+              <property name="label">16 kHz</property>
+            </accessibility>
+          </object>
+        </child>
+      </object>
+    </child>
+  </template>
+  <menu id="presets_menu">
+    <section>
+      <item>
+        <attribute name="label">Flat</attribute>
+        <attribute name="action">app.equalizer-preset</attribute>
+        <attribute name="target">flat</attribute>
+      </item>
+      <item>
+        <attribute name="label">Bass Boost</attribute>
+        <attribute name="action">app.equalizer-preset</attribute>
+        <attribute name="target">bass-boost</attribute>
+      </item>
+      <item>
+        <attribute name="label">Treble Boost</attribute>
+        <attribute name="action">app.equalizer-preset</attribute>
+        <attribute name="target">treble-boost</attribute>
+      </item>
+      <item>
+        <attribute name="label">Loudness</attribute>
+        <attribute name="action">app.equalizer-preset</attribute>
+        <attribute name="target">loudness</attribute>
+      </item>
+      <item>
+        <attribute name="label">Rock</attribute>
+        <attribute name="action">app.equalizer-preset</attribute>
+        <attribute name="target">rock</attribute>
+      </item>
+      <item>
+        <attribute name="label">Pop</attribute>
+        <attribute name="action">app.equalizer-preset</attribute>
+        <attribute name="target">pop</attribute>
+      </item>
+      <item>
+        <attribute name="label">Dance</attribute>
+        <attribute name="action">app.equalizer-preset</attribute>
+        <attribute name="target">dance</attribute>
+      </item>
+      <item>
+        <attribute name="label">Electronic</attribute>
+        <attribute name="action">app.equalizer-preset</attribute>
+        <attribute name="target">electronic</attribute>
+      </item>
+      <item>
+        <attribute name="label">Jazz</attribute>
+        <attribute name="action">app.equalizer-preset</attribute>
+        <attribute name="target">jazz</attribute>
+      </item>
+      <item>
+        <attribute name="label">Classical</attribute>
+        <attribute name="action">app.equalizer-preset</attribute>
+        <attribute name="target">classical</attribute>
+      </item>
+      <item>
+        <attribute name="label">Acoustic</attribute>
+        <attribute name="action">app.equalizer-preset</attribute>
+        <attribute name="target">acoustic</attribute>
+      </item>
+      <item>
+        <attribute name="label">Voice</attribute>
+        <attribute name="action">app.equalizer-preset</attribute>
+        <attribute name="target">voice</attribute>
+      </item>
+    </section>
+  </menu>
+</interface>

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Vibeamp
+GenericName=Music Player
+Comment=Play music with classic skins
+Exec=@bindir@/vibeamp %U
+Icon=org.vibeamp.Vibeamp
+Terminal=false
+StartupNotify=true
+Categories=AudioVideo;Audio;Player;GTK;
+Keywords=music;audio;mp3;playlist;skin;
+MimeType=audio/mpeg;audio/ogg;audio/x-vorbis+ogg;audio/x-opus+ogg;audio/flac;audio/x-wav;audio/vnd.wave;audio/mp4;audio/aac;audio/x-ms-wma;audio/x-mpegurl;audio/x-scpls;application/x-vibeamp-skin;

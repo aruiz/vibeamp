@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/org/vibeamp/Vibeamp/js">
+    <file>application.js</file>
+    <file>defaultSkin.js</file>
+    <file>image.js</file>
+    <file>main.js</file>
+    <file>player.js</file>
+    <file>playlist.js</file>
+    <file>skin.js</file>
+    <file>spectrum.js</file>
+    <file>theme.js</file>
+    <file>widgets.js</file>
+    <file>window.js</file>
+    <file>zip.js</file>
+  </gresource>
+</gresources>

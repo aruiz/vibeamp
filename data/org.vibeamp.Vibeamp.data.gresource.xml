@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/org/vibeamp/Vibeamp">
+    <file>style.css</file>
+    <file preprocess="xml-stripblanks">ui/window.ui</file>
+    <file preprocess="xml-stripblanks">ui/main-panel.ui</file>
+    <file preprocess="xml-stripblanks">ui/equalizer-panel.ui</file>
+    <file preprocess="xml-stripblanks">ui/playlist-panel.ui</file>
+    <file preprocess="xml-stripblanks">ui/playlist-item.ui</file>
+    <file preprocess="xml-stripblanks">ui/playlist-row.ui</file>
+    <file preprocess="xml-stripblanks">ui/location-dialog.ui</file>
+    <file preprocess="xml-stripblanks">ui/about-dialog.ui</file>
+  </gresource>
+</gresources>
