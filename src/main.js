@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Alberto Ruiz <aruiz@gnome.org>
+// SPDX-License-Identifier: GPL-2.0-only
+
 import 'gi://Gdk?version=4.0';
 import 'gi://Gtk?version=4.0';
 import Gst from 'gi://Gst?version=1.0';

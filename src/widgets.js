@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Alberto Ruiz <aruiz@gnome.org>
+// SPDX-License-Identifier: GPL-2.0-only
+
 // Skinned widgets. Positions and sizes come from the templates in skin pixels,
 // through SkinLayout; the theme's scale is applied when allocating and drawing.
 import Gdk from 'gi://Gdk';

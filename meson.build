@@ -1,6 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Alberto Ruiz <aruiz@gnome.org>
+# SPDX-License-Identifier: GPL-2.0-only
+
 project('vibeamp',
   version: '0.1.0',
-  license: 'GPL-3.0-or-later',
+  license: 'GPL-2.0-only',
   meson_version: '>= 1.0.0',
 )
 

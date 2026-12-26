@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Alberto Ruiz <aruiz@gnome.org>
+// SPDX-License-Identifier: GPL-2.0-only
+
 // Unit tests for the modules that do not need a display.
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';

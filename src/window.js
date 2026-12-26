@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Alberto Ruiz <aruiz@gnome.org>
+// SPDX-License-Identifier: GPL-2.0-only
+
 // The window and its three panels. Structure lives in the .ui templates.
 import Gdk from 'gi://Gdk';
 import GLib from 'gi://GLib';

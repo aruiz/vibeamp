@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Alberto Ruiz <aruiz@gnome.org>
+     SPDX-License-Identifier: GPL-2.0-only -->
 <interface>
   <requires lib="gtk" version="4.14"/>
   <object class="GtkAboutDialog" id="about">
@@ -7,7 +9,9 @@
     <property name="logo-icon-name">org.vibeamp.Vibeamp</property>
     <property name="comments">A small music player that wears classic skins.
 Not affiliated with Winamp.</property>
-    <property name="license-type">gpl-3-0</property>
+    <property name="copyright">© 2026 Alberto Ruiz</property>
+    <property name="authors">Alberto Ruiz &lt;aruiz@gnome.org&gt;</property>
+    <property name="license-type">gpl-2-0-only</property>
     <property name="modal">True</property>
   </object>
 </interface>

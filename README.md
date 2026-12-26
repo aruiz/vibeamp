@@ -48,3 +48,9 @@ Not supported: custom cursors, the rolled-up equalizer, modern (`.wal`) skins.
 | Ctrl+D | double size | Ctrl+W | roll up |
 | Alt+G / Alt+E | equalizer / playlist | Del | remove from playlist |
 | Alt+↑ ↓ | move tracks | Ctrl+T | time remaining |
+
+## License
+
+Copyright © 2026 Alberto Ruiz <aruiz@gnome.org>
+
+GNU General Public License, version 2 only; see [LICENSE](LICENSE).

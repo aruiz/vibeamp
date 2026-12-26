@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Alberto Ruiz <aruiz@gnome.org>
+// SPDX-License-Identifier: GPL-2.0-only
+
 // Minimal read-only ZIP reader: enough for .wsz/.zip skins, using only GIO.
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';

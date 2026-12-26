@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Alberto Ruiz <aruiz@gnome.org>
+// SPDX-License-Identifier: GPL-2.0-only
+
 // Playlist model, play order, and M3U/PLS parsing. No GTK dependency.
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';

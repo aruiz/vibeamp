@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Alberto Ruiz <aruiz@gnome.org>
+// SPDX-License-Identifier: GPL-2.0-only
+
 // Loads classic (2.x) skins: a ZIP or directory of BMP sheets and text files.
 import Gio from 'gi://Gio';
 

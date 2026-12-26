@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Alberto Ruiz <aruiz@gnome.org>
+// SPDX-License-Identifier: GPL-2.0-only
+
 // GStreamer playback: playbin3 → preamp → equalizer → balance → volume → PipeWire,
 // with a side branch that hands PCM to the visualizer.
 import GLib from 'gi://GLib';

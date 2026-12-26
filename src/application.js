@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Alberto Ruiz <aruiz@gnome.org>
+// SPDX-License-Identifier: GPL-2.0-only
+
 // Application: actions, files, and the link between playlist, player and window.
 import Gdk from 'gi://Gdk';
 import GLib from 'gi://GLib';

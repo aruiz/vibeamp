@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Alberto Ruiz <aruiz@gnome.org>
+// SPDX-License-Identifier: GPL-2.0-only
+
 // Radix-2 FFT and the bar levels of the spectrum analyser.
 const SIZE = 1024;
 const window = Float32Array.from({length: SIZE}, (_, i) => .5 - .5 * Math.cos(2 * Math.PI * i / SIZE));

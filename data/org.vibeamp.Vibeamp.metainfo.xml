@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Alberto Ruiz <aruiz@gnome.org>
+     SPDX-License-Identifier: CC0-1.0 -->
 <component type="desktop-application">
   <id>org.vibeamp.Vibeamp</id>
   <metadata_license>CC0-1.0</metadata_license>
-  <project_license>GPL-3.0-or-later</project_license>
+  <project_license>GPL-2.0-only</project_license>
   <name>Vibeamp</name>
   <summary>Play music with classic skins</summary>
   <developer id="org.vibeamp">
-    <name>The Vibeamp developers</name>
+    <name>Alberto Ruiz</name>
   </developer>
   <description>
     <p>Vibeamp is a compact music player with an equalizer, a playlist and a visualizer. It loads classic .wsz skins and plays through PipeWire.</p>

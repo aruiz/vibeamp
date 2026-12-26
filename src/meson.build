@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Alberto Ruiz <aruiz@gnome.org>
+# SPDX-License-Identifier: GPL-2.0-only
+
 gnome.compile_resources(app_id + '.src', app_id + '.src.gresource.xml',
   gresource_bundle: true,
   install: true,

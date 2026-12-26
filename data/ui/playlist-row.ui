@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Alberto Ruiz <aruiz@gnome.org>
+     SPDX-License-Identifier: GPL-2.0-only -->
 <interface>
   <requires lib="gtk" version="4.14"/>
   <template class="VibeampPlaylistRow" parent="GtkBox">

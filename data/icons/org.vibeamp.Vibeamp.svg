@@ -1,3 +1,5 @@
+<!-- SPDX-FileCopyrightText: 2026 Alberto Ruiz <aruiz@gnome.org>
+     SPDX-License-Identifier: GPL-2.0-only -->
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
   <defs><linearGradient id="a" x2="0" y2="1"><stop stop-color="#7a65b8"/><stop offset="1" stop-color="#2f2652"/></linearGradient></defs>
   <rect x="10" y="14" width="108" height="100" rx="18" fill="url(#a)"/>

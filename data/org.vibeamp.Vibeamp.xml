@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Alberto Ruiz <aruiz@gnome.org>
+     SPDX-License-Identifier: GPL-2.0-only -->
 <mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
   <mime-type type="application/x-vibeamp-skin">
     <comment>Classic player skin</comment>

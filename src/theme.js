@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Alberto Ruiz <aruiz@gnome.org>
+// SPDX-License-Identifier: GPL-2.0-only
+
 // The active skin as GTK textures, shared by every skinned widget.
 import Gdk from 'gi://Gdk';
 import Gio from 'gi://Gio';
