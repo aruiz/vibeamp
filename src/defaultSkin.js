@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Alberto Ruiz <aruiz@gnome.org>
 // SPDX-License-Identifier: GPL-2.0-only
 
-// The built-in skin. Original artwork, drawn in code using the classic sheet
+// The purple skin. Original artwork, drawn in code using the classic sheet
 // layout; also supplies any sheet that a loaded skin leaves out.
 import {Image} from './image.js';
 

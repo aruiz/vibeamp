@@ -111,10 +111,14 @@ function follow(widget) {
 function drawFocus(widget, snapshot) {
     if (!(widget.get_state_flags() & Gtk.StateFlags.FOCUS_VISIBLE))
         return;
-    const color = new Gdk.RGBA({red: 1, green: 1, blue: 1, alpha: .9});
-    const outline = new Gsk.RoundedRect();
-    outline.init_from_rect(rect(0, 0, widget.get_width(), widget.get_height()), 0);
-    snapshot.append_border(outline, [1, 1, 1, 1], [color, color, color, color]);
+    // Light outside dark, to show on any skin.
+    [1, 0].forEach((light, inset) => {
+        const color = new Gdk.RGBA({red: light, green: light, blue: light, alpha: .8});
+        const outline = new Gsk.RoundedRect();
+        outline.init_from_rect(rect(inset, inset, widget.get_width() - 2 * inset,
+            widget.get_height() - 2 * inset), 0);
+        snapshot.append_border(outline, [1, 1, 1, 1], [color, color, color, color]);
+    });
 }
 
 /** One skinned area. Dragging its background moves the window. */
@@ -605,35 +609,39 @@ export const SkinVisualizer = GObject.registerClass({
             return;
         const mode = settings.get_string('visualizer');
         const colors = theme.skin.visColors;
-        const image = new Image(width, height);
-        image.fill(0, 0, width, height, colors[0]);
+        // One unit is a skin pixel; `k` is how many image pixels it gets.
+        const whole = Math.max(1, Math.ceil(theme.ratio));
+        const k = theme.detailed ? whole : 1;
+        const w = Math.round(width * k), h = Math.round(height * k);
+        const image = new Image(w, h);
+        image.fill(0, 0, w, h, colors[0]);
         if (mode === 'spectrum') {
+            const dot = Math.ceil(k / 2);
             for (let y = 1; y < height; y += 2) {
                 for (let x = 0; x < width; x += 2)
-                    image.set(x, y, colors[1]);
+                    image.fill(x * k, y * k, dot, dot, colors[1]);
             }
             this._bars.forEach((level, i) => {
-                const top = height - Math.round(level * height);
-                for (let y = top; y < height; y++)
-                    image.fill(i * 4, y, 3, 1, colors[2 + Math.floor(y * 16 / height)]);
-                const peak = Math.round(this._peaks[i] * height);
+                for (let y = h - Math.round(level * h); y < h; y++)
+                    image.fill(i * 4 * k, y, 3 * k, 1, colors[2 + Math.floor(y * 16 / h)]);
+                const peak = Math.round(this._peaks[i] * h);
                 if (peak > 0)
-                    image.fill(i * 4, height - peak, 3, 1, colors[23]);
+                    image.fill(i * 4 * k, h - peak, 3 * k, Math.ceil(k / 2), colors[23]);
             });
         } else if (mode === 'oscilloscope') {
-            const middle = (height - 1) / 2;
+            const line = Math.ceil(k / 2);
+            const middle = (h - line) / 2;
             let last = null;
-            for (let x = 0; x < width; x++) {
-                const value = this._samples?.[Math.floor(x * 576 / width)] ?? 0;
+            for (let x = 0; x < w; x++) {
+                const value = this._samples?.[Math.floor(x * 576 / w)] ?? 0;
                 const y = Math.round(middle - Math.max(-1, Math.min(1, value)) * middle);
                 const from = Math.min(y, last ?? y), to = Math.max(y, last ?? y);
                 const color = colors[18 + Math.min(4, Math.floor(Math.abs(y - middle) * 5 / (middle + 1)))];
-                image.fill(x, from, 1, to - from + 1, color);
+                image.fill(x, from, 1, to - from + line, color);
                 last = y;
             }
         }
-        snapshot.append_scaled_texture(textureFrom(image), Gsk.ScalingFilter.NEAREST,
-            rect(0, 0, width, height));
+        snapshot.append_texture(textureFrom(image.enlarge(whole / k)), rect(0, 0, width, height));
     }
 });
 
@@ -653,16 +661,45 @@ export const SkinGraph = GObject.registerClass({
         theme.draw(snapshot, 'eqmain', 0, 314, 113, 1, 0, row(settings.get_double('preamp')));
         const bands = settings.get_value('equalizer-bands').deepUnpack();
         const at = i => bands[Math.max(0, Math.min(9, i))] ?? 0;
-        let last = null;
-        for (let x = 0; x < 109; x++) {
-            // Catmull-Rom spline through the ten bands.
+        // Catmull-Rom spline through the ten bands.
+        const level = x => {
             const p = x / 108 * 9, i = Math.min(8, Math.floor(p)), t = p - i;
             const [a, b, c, d] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
-            const y = row(b + t / 2 * (c - a + t * (2 * a - 5 * b + 4 * c - d + t * (3 * (b - c) + d - a))));
+            return b + t / 2 * (c - a + t * (2 * a - 5 * b + 4 * c - d + t * (3 * (b - c) + d - a)));
+        };
+        if (theme.pick('eqmain')[1] > 1) {
+            this._drawSmooth(snapshot, level);
+            return;
+        }
+        let last = null;
+        for (let x = 0; x < 109; x++) {
+            const y = row(level(x));
             const from = Math.min(y, last ?? y), to = Math.max(y, last ?? y);
             for (let j = from; j <= to; j++)
                 theme.draw(snapshot, 'eqmain', 115, 294 + j, 1, 1, x + 2, j);
             last = y;
         }
+    }
+
+    /** The curve as a line, in the colours that the sheet has for each row. */
+    _drawSmooth(snapshot, level) {
+        const builder = new Gsk.PathBuilder();
+        for (let x = 0; x <= 108; x += .5) {
+            const y = Math.max(1.5, Math.min(17.5, 9.5 - level(x) * 8 / 12));
+            if (x === 0)
+                builder.move_to(2.5, y);
+            else
+                builder.line_to(x + 2.5, y);
+        }
+        const stroke = new Gsk.Stroke(1);
+        stroke.set_line_join(Gsk.LineJoin.ROUND);
+        stroke.set_line_cap(Gsk.LineCap.ROUND);
+        const [image, size] = theme.pick('eqmain');
+        snapshot.push_stroke(builder.to_path(), stroke);
+        for (let j = 0; j < 19; j++) {
+            const [red, green, blue] = image.get(115 * size, (294 + j) * size).map(v => v / 255);
+            snapshot.append_color(new Gdk.RGBA({red, green, blue, alpha: 1}), rect(0, j, 113, 1));
+        }
+        snapshot.pop();
     }
 });

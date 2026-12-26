@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Alberto Ruiz <aruiz@gnome.org>
 // SPDX-License-Identifier: GPL-2.0-only
 
-// RGBA pixel buffers and a BMP decoder. No GTK dependency.
+// RGBA pixel buffers, skin sheets and a BMP decoder. No GTK dependency.
 
 export class Image {
     constructor(width, height, data = new Uint8Array(width * height * 4)) {
@@ -28,10 +28,15 @@ export class Image {
     }
 
     fill(x, y, w, h, color) {
-        for (let j = y; j < y + h; j++) {
-            for (let i = x; i < x + w; i++)
-                this.set(i, j, color);
-        }
+        const x0 = Math.max(0, x), x1 = Math.min(this.width, x + w);
+        const y0 = Math.max(0, y), y1 = Math.min(this.height, y + h);
+        if (x0 >= x1 || y0 >= y1)
+            return;
+        for (let i = x0; i < x1; i++)
+            this.set(i, y0, color);
+        const row = this.width * 4, from = y0 * row + x0 * 4, to = y0 * row + x1 * 4;
+        for (let j = y0 + 1; j < y1; j++)
+            this.data.copyWithin(from + (j - y0) * row, from, to);
     }
 
     /** Copy of a rectangle; anything outside the image is transparent. */
@@ -44,6 +49,51 @@ export class Image {
                 ((j - y) * w + x0 - x) * 4);
         }
         return out;
+    }
+
+    /** Copy with every pixel repeated `times` across and down. */
+    enlarge(times) {
+        if (times <= 1)
+            return this;
+        const out = new Image(this.width * times, this.height * times);
+        const from = new Uint32Array(this.data.buffer, this.data.byteOffset, this.width * this.height);
+        const to = new Uint32Array(out.data.buffer);
+        for (let y = 0; y < this.height; y++) {
+            const start = y * times * out.width;
+            for (let x = 0; x < out.width; x++)
+                to[start + x] = from[y * this.width + Math.floor(x / times)];
+            for (let i = 1; i < times; i++)
+                to.copyWithin(start + i * out.width, start, start + out.width);
+        }
+        return out;
+    }
+}
+
+/**
+ * One sheet of a skin, at classic size and optionally at whole multiples of it.
+ * All positions on it are in classic pixels.
+ */
+export class Sheet {
+    /**
+     * @param {Image} image the classic sheet
+     * @param {Map<number, Image>} larger the same sheet at 2, 3 or 4 times the size
+     */
+    constructor(image, larger = new Map()) {
+        this.image = image;
+        this.width = image.width;
+        this.height = image.height;
+        this._larger = larger;
+    }
+
+    /**
+     * The best image for drawing each classic pixel `ratio` screen pixels wide:
+     * the smallest that has enough detail, or else the largest there is.
+     * @returns {[Image, number]} the image and its multiple of the classic size
+     */
+    pick(ratio) {
+        const sizes = [1, ...this._larger.keys()].sort((a, b) => a - b);
+        const size = sizes.find(n => n >= ratio) ?? sizes.at(-1);
+        return [size === 1 ? this.image : this._larger.get(size), size];
     }
 }
 

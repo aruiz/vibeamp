@@ -48,10 +48,36 @@ const Theme = GObject.registerClass({
         this._paths = new Map();
         this._css = new Gtk.CssProvider();
         this.scale = settings.get_int('scale');
+        this._density = 1;
         settings.connect('changed::scale', () => {
             this.scale = settings.get_int('scale');
+            this._textures.clear();
             this._update();
         });
+    }
+
+    /** Screen pixels per logical pixel of the monitor; may be fractional. */
+    set density(value) {
+        if (value === this._density)
+            return;
+        this._density = value;
+        this._textures.clear();
+        this.emit('changed');
+    }
+
+    /** Screen pixels per skin pixel; may be fractional. */
+    get ratio() {
+        return this.scale * this._density;
+    }
+
+    /** Whether the skin has detailed art to match, so that generated graphics should be fine too. */
+    get detailed() {
+        return this.skin.sheets.main.pick(Infinity)[1] > 1;
+    }
+
+    /** The image to draw a sheet from at the current size, and its multiple of the classic size. */
+    pick(sheet) {
+        return this.skin.sheets[sheet].pick(this.ratio);
     }
 
     attach(display) {
@@ -64,9 +90,10 @@ const Theme = GObject.registerClass({
         this._update();
     }
 
-    /** Load a skin by path; an empty path is the built-in skin. Throws on failure. */
+    /** Load a skin by path, or a built-in one: '' or 'purple'. Throws on failure. */
     load(path) {
-        this.skin = path ? Skin.load(Gio.File.new_for_path(path)) : new Skin();
+        this.skin = path === 'purple' ? new Skin() : Skin.load(path ? Gio.File.new_for_path(path)
+            : Gio.File.new_for_uri('resource:///io/github/aruiz/Vibeamp/skins/adwaita.wsz'));
         for (const warning of this.skin.warnings)
             console.warn(`Skin: ${warning}`);
         this._textures.clear();
@@ -89,13 +116,20 @@ const Theme = GObject.registerClass({
     }
 
     draw(snapshot, sheet, x, y, w, h, dx = 0, dy = 0) {
+        const [image, size] = this.pick(sheet);
         const key = `${sheet}:${x}:${y}:${w}:${h}`;
         let texture = this._textures.get(key);
         if (!texture) {
-            texture = textureFrom(this.skin.sheets[sheet].crop(x, y, w, h));
+            // Enlarge to whole pixels here: a scaled texture node would resample to the
+            // unscaled size first, and blur once the snapshot's scale is applied.
+            texture = textureFrom(image.crop(x * size, y * size, w * size, h * size)
+                .enlarge(Math.ceil(this.ratio / size)));
             this._textures.set(key, texture);
         }
-        snapshot.append_scaled_texture(texture, Gsk.ScalingFilter.NEAREST, rect(dx, dy, w, h));
+        // Whole screen pixels, so that no gap shows between tiles at fractional sizes.
+        const snap = v => Math.round(v * this.ratio) / this.ratio;
+        const [left, top] = [snap(dx), snap(dy)];
+        snapshot.append_texture(texture, rect(left, top, snap(dx + w) - left, snap(dy + h) - top));
     }
 
     drawText(snapshot, text, x, y, maxWidth = Infinity) {

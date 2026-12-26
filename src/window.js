@@ -294,6 +294,14 @@ export const Window = GObject.registerClass({
         minimize.connect('activate', () => this.minimize());
         this.add_action(minimize);
         this.equalizer.connect('message', (_panel, message) => this.main.flash(message));
+        this.connect('realize', () => {
+            const surface = this.get_surface();
+            const update = () => {
+                theme.density = surface.get_scale();
+            };
+            surface.connect('notify::scale', update);
+            update();
+        });
     }
 });
 

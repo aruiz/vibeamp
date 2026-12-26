@@ -2,16 +2,21 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
 // Loads classic (2.x) skins: a ZIP or directory of BMP sheets and text files.
+// Vibeamp also reads larger versions of the sheets, such as main@2x.png.
+import Gdk from 'gi://Gdk?version=4.0';
 import Gio from 'gi://Gio';
+import GLib from 'gi://GLib';
 
 import {createDefaultSheets, DEFAULT_COLORS} from './defaultSkin.js';
-import {decodeBmp} from './image.js';
+import {decodeBmp, Image, Sheet} from './image.js';
 import {readZip} from './zip.js';
 
 const SHEETS = ['main', 'titlebar', 'cbuttons', 'shufrep', 'posbar', 'volume', 'balance',
     'monoster', 'playpaus', 'numbers', 'nums_ex', 'text', 'eqmain', 'pledit'];
 const TEXTS = ['pledit.txt', 'viscolor.txt', 'region.txt'];
-const WANTED = new Set([...SHEETS.map(name => `${name}.bmp`), ...TEXTS]);
+const SIZES = [2, 3, 4];
+const WANTED = new Set([...SHEETS.flatMap(name => [`${name}.bmp`,
+    ...SIZES.map(size => `${name}@${size}x.png`)]), ...TEXTS]);
 
 const latin1 = bytes => Array.from(bytes, b => String.fromCharCode(b)).join('');
 
@@ -84,22 +89,51 @@ function readDirectory(directory) {
     return files;
 }
 
+function decodePng(data) {
+    const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
+    if (data.length < 24 || view.getUint32(0) !== 0x89504e47)
+        throw new Error('Not a PNG image');
+    // Check the size in the header before spending memory on the pixels.
+    const width = view.getUint32(16), height = view.getUint32(20);
+    if (width < 1 || height < 1 || width > 4096 || height > 4096)
+        throw new Error(`Unreasonable PNG size ${width}×${height}`);
+    const downloader = new Gdk.TextureDownloader(Gdk.Texture.new_from_bytes(new GLib.Bytes(data)));
+    downloader.set_format(Gdk.MemoryFormat.R8G8B8A8);
+    const [bytes, stride] = downloader.download_bytes();
+    const pixels = bytes.toArray();
+    if (stride === width * 4)
+        return new Image(width, height, pixels);
+    const image = new Image(width, height);
+    for (let y = 0; y < height; y++)
+        image.data.set(pixels.subarray(y * stride, y * stride + width * 4), y * width * 4);
+    return image;
+}
+
 let defaults = null;
 
 export class Skin {
     constructor(files = new Map()) {
-        defaults ??= createDefaultSheets();
+        defaults ??= Object.fromEntries(Object.entries(createDefaultSheets())
+            .map(([name, image]) => [name, new Sheet(image)]));
         this.warnings = [];
         this.sheets = {};
         for (const name of SHEETS) {
-            const data = files.get(`${name}.bmp`);
-            if (!data)
-                continue;
-            try {
-                this.sheets[name] = decodeBmp(data);
-            } catch (error) {
-                this.warnings.push(`${name}.bmp: ${error.message}`);
+            const image = this._decode(files, `${name}.bmp`, decodeBmp);
+            const larger = new Map();
+            for (const size of SIZES) {
+                const file = `${name}@${size}x.png`;
+                const detailed = this._decode(files, file, decodePng);
+                if (!detailed)
+                    continue;
+                if (!image)
+                    this.warnings.push(`${file}: ignored, because ${name}.bmp is missing`);
+                else if (detailed.width < image.width * size || detailed.height < image.height * size)
+                    this.warnings.push(`${file}: ignored, because it is smaller than ${size} times ${name}.bmp`);
+                else
+                    larger.set(size, detailed);
             }
+            if (image)
+                this.sheets[name] = new Sheet(image, larger);
         }
         // Sheets that classic skins may leave out have specific stand-ins.
         this.sheets.balance ??= this.sheets.volume;
@@ -114,6 +148,17 @@ export class Skin {
         const vis = parseVisColors(text('viscolor.txt'));
         this.visColors = DEFAULT_COLORS.vis.map((color, i) => vis[i] ?? color);
         this.regions = parseRegions(text('region.txt'));
+    }
+
+    _decode(files, name, decode) {
+        if (!files.has(name))
+            return null;
+        try {
+            return decode(files.get(name));
+        } catch (error) {
+            this.warnings.push(`${name}: ${error.message}`);
+            return null;
+        }
     }
 
     static load(file) {

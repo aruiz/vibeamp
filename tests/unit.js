@@ -7,7 +7,7 @@ import GLib from 'gi://GLib';
 import System from 'system';
 
 import {createDefaultSheets, FONT_ROWS} from '../src/defaultSkin.js';
-import {decodeBmp} from '../src/image.js';
+import {decodeBmp, Image, Sheet} from '../src/image.js';
 import {formatTime, parsePlaylist, PlayQueue, serializePlaylist, Track} from '../src/playlist.js';
 import {parseIni, parsePlaylistColors, parseRegions, parseVisColors, Skin} from '../src/skin.js';
 import {bandLevels} from '../src/spectrum.js';
@@ -134,6 +134,32 @@ test('built-in sheets cover the classic layout', () => {
     const sheets = createDefaultSheets();
     equal([sheets.main.width, sheets.main.height, sheets.eqmain.height], [275, 116, 315]);
     equal(FONT_ROWS.slice(0, 2).map(row => [...row].length), [31, 31]);
+});
+test('fills, crops and enlargements', () => {
+    const image = new Image(3, 2);
+    image.fill(1, -1, 5, 2, RED);
+    equal([image.get(0, 0), image.get(2, 0), image.get(2, 1)], [[0, 0, 0, 0], [...RED, 255], [0, 0, 0, 0]]);
+    const big = image.enlarge(3);
+    equal([big.width, big.height], [9, 6]);
+    equal([[2, 2], [3, 2], [8, 2], [3, 3]].map(at => big.get(...at)[0]), [0, 255, 255, 0]);
+});
+test('a sheet offers the smallest image with enough detail', () => {
+    const sheet = new Sheet(new Image(1, 1), new Map([[4, new Image(4, 4)], [2, new Image(2, 2)]]));
+    equal([.5, 1, 1.25, 2, 2.5, 4, 6].map(ratio => sheet.pick(ratio)[1]), [1, 1, 2, 2, 4, 4, 4]);
+    equal(new Sheet(new Image(1, 1)).pick(3)[1], 1);
+});
+test('larger sheets in a skin', () => {
+    const png = GLib.base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAABmJLR0QA/wD/AP+gvaeTAAAAFklEQVQImWP8z8DAwMDAxMDAwMDAAAANHQEDDMfniQAAAABJRU5ErkJggg==');
+    const one = bmp({width: 1, height: 1, bits: 24, pixels: [0, 0, 255, 0]});
+    const two = bmp({width: 2, height: 1, bits: 24, pixels: [0, 0, 255, 0, 0, 255, 0, 0]});
+    const skin = new Skin(new Map([['main.bmp', one], ['main@2x.png', png], ['main@3x.png', png],
+        ['text.bmp', two], ['text@2x.png', png], ['posbar@2x.png', png], ['volume@2x.png', one]]));
+    const [image, size] = skin.sheets.main.pick(4);
+    equal([size, image.width, image.height], [2, 2, 2]);
+    equal(image.get(0, 0), [...RED, 255]);
+    equal(skin.sheets.text.pick(2)[1], 1);
+    // Too small twice, no classic sheet to go with it, and not a PNG.
+    equal(skin.warnings.length, 4);
 });
 test('playlists', () => {
     const file = Gio.File.new_for_path('/music/list.m3u');
