@@ -1,0 +1,32 @@
+id: org.vibeamp.Vibeamp
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: vibeamp
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  # Internet radio and other remote locations.
+  - --share=network
+  # Playback goes straight to PipeWire, not through its PulseAudio socket.
+  - --filesystem=xdg-run/pipewire-0
+  # Everything else is opened through the file chooser portal; this lets playlists
+  # refer to the tracks next to them.
+  - --filesystem=xdg-music:ro
+
+modules:
+  - name: vibeamp
+    buildsystem: meson
+    run-tests: true
+    sources:
+      - type: dir
+        path: ..
+        skip:
+          - .git
+          - .flatpak-builder
+          - _build
+          - _flatpak
+          - _repo
