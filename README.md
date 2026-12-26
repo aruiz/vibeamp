@@ -30,6 +30,16 @@ Needs `flatpak-builder` (or `org.flatpak.Builder` from Flathub, run with
 The sandbox can read your Music folder. Files elsewhere are opened through the file
 chooser. Skins are kept in `~/.var/app/io.github.aruiz.Vibeamp/data/vibeamp/skins`.
 
+## Releases
+
+Set the new version in `meson.build`, add a `<release>` entry for it to the metainfo
+file, commit, then push a matching tag:
+
+    git tag v1.2.3 && git push origin mainline v1.2.3
+
+GitHub Actions builds the Flatpak, runs the tests, and publishes a release with a
+single `.flatpak` file to download.
+
 ## Skins
 
 Drop a `.wsz` file on the window, or use Skins → Load Skin…. Skins are copied to

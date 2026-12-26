@@ -1,0 +1,78 @@
+# SPDX-FileCopyrightText: 2026 Alberto Ruiz <aruiz@gnome.org>
+# SPDX-License-Identifier: GPL-2.0-only
+
+# Pushing a tag such as v1.2.3 publishes a release with a single-file Flatpak.
+# Running it by hand only builds the bundle and keeps it as an artifact.
+name: Release
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  APP_ID: io.github.aruiz.Vibeamp
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container:
+      # Keep in step with runtime-version in the manifest.
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51
+      options: --privileged
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check that the tag matches the project version
+        if: github.ref_type == 'tag'
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          grep -qF "version: '$version'," meson.build ||
+            { echo "::error file=meson.build::The project version is not $version"; exit 1; }
+          grep -qF "<release version=\"$version\"" "data/$APP_ID.metainfo.xml" ||
+            { echo "::error file=data/$APP_ID.metainfo.xml::There is no release entry for $version"; exit 1; }
+
+      - name: Build and test
+        run: >
+          flatpak-builder --force-clean --disable-rofiles-fuse
+          --install-deps-from=flathub --default-branch=stable --repo=_repo
+          _flatpak "build-aux/$APP_ID.yaml"
+
+      - name: Bundle
+        run: >
+          flatpak build-bundle
+          --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo
+          _repo "$APP_ID.flatpak" "$APP_ID" stable
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: flatpak
+          path: ${{ env.APP_ID }}.flatpak
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: flatpak
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          bundle="Vibeamp-${GITHUB_REF_NAME#v}-x86_64.flatpak"
+          mv "$APP_ID.flatpak" "$bundle"
+          gh release create "$GITHUB_REF_NAME" "$bundle" --verify-tag \
+            --title "Vibeamp ${GITHUB_REF_NAME#v}" --generate-notes \
+            --notes "Download \`$bundle\` and run \`flatpak install --user ./$bundle\`."
