@@ -1,5 +1,7 @@
 # Vibeamp
 
+*It really whips the LLM's ass.*
+
 A small music player for GNOME and other Linux desktops that wears classic `.wsz` skins.
 Written in GJS with GTK 4 and GtkBuilder templates; plays through GStreamer and PipeWire.
 Not affiliated with Winamp. The built-in skin is original artwork.
