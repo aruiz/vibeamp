@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-only
 
 project('vibeamp',
-  version: '0.1.0',
+  version: '0.1.1',
   license: 'GPL-2.0-only',
   meson_version: '>= 1.0.0',
 )
@@ -18,6 +18,10 @@ dependency('gtk4', version: '>= 4.14')
 dependency('gjs-1.0', version: '>= 1.80')
 dependency('gstreamer-1.0', version: '>= 1.22')
 gjs = find_program('gjs')
+
+# Only for compiling the default skin.
+import('python').find_installation('python3', modules: ['gi', 'cairo'])
+dependency('librsvg-2.0')
 
 # Run-time plugins: warn at configure time rather than fail a distribution build.
 gst_inspect = find_program('gst-inspect-1.0', required: false)

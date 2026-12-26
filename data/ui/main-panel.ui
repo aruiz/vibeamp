@@ -626,7 +626,8 @@
       <submenu>
         <attribute name="label">Skins</attribute>
         <section>
-          <item><attribute name="label">Vibeamp (built in)</attribute><attribute name="action">app.skin</attribute><attribute name="target"></attribute></item>
+          <item><attribute name="label">Adwaita (default)</attribute><attribute name="action">app.skin</attribute><attribute name="target"></attribute></item>
+          <item><attribute name="label">Vibeamp Purple</attribute><attribute name="action">app.skin</attribute><attribute name="target">purple</attribute></item>
         </section>
         <section id="skins_section"/>
         <section>

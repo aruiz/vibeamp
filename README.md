@@ -8,7 +8,7 @@ Not affiliated with Winamp. The built-in skin is original artwork.
 
 ## Build and install
 
-Needs GTK ≥ 4.14, GJS ≥ 1.80, meson, and the GStreamer base and good plugins plus
+Needs GTK ≥ 4.14, GJS ≥ 1.80, meson, Python 3 with PyGObject and pycairo, librsvg, and the GStreamer base and good plugins plus
 `pipewiresink` (Fedora: `pipewire-gstreamer`).
 
     meson setup _build --prefix=$HOME/.local
@@ -44,11 +44,43 @@ single `.flatpak` file to download.
 
 Drop a `.wsz` file on the window, or use Skins → Load Skin…. Skins are copied to
 `~/.local/share/vibeamp/skins`; unpacked skin folders placed there also work.
-Sheets that a skin leaves out come from the built-in skin.
+Sheets that a skin leaves out come from the built-in purple skin.
 
 Supported: main window, equalizer, playlist, rolled-up main and playlist,
 `viscolor.txt`, `pledit.txt` colours, and the main and equalizer shapes in `region.txt`.
 Not supported: custom cursors, the rolled-up equalizer, modern (`.wal`) skins.
+
+### High-resolution skins
+
+Classic skins are drawn for one screen pixel per skin pixel, so on today's screens they
+are enlarged. Vibeamp extends the format with optional larger copies of each sheet:
+
+| File | Size |
+|---|---|
+| `main.bmp` | classic sheet, 275 × 116; always required |
+| `main@2x.png` | the same sheet at 550 × 232 |
+| `main@3x.png` | 825 × 348 |
+| `main@4x.png` | 1100 × 464 |
+
+- This works for every sheet: `main`, `titlebar`, `cbuttons`, `shufrep`, `posbar`, `volume`,
+  `balance`, `monoster`, `playpaus`, `numbers`, `nums_ex`, `text`, `eqmain` and `pledit`.
+- The layout does not change. Something at (x, y) in the classic sheet is at (2x, 2y) in the
+  `@2x` one, and `region.txt` stays in classic pixels.
+- Any mix is fine. A sheet needs its `.bmp`; larger copies are optional, and each must be at
+  least 2, 3 or 4 times as wide and high as the `.bmp`, or it is ignored with a warning.
+- Vibeamp picks the smallest copy with enough detail for the current size and monitor scale,
+  or else the largest there is. For example, 2× on a monitor at 150 % uses `@3x`.
+- PNGs may be transparent, for smooth edges and rounded window corners.
+- If `main` has a larger copy, the visualizer is drawn at full resolution too. If `eqmain` has
+  one, so is the equalizer curve, in the colours of the column at x = 115, y = 294–312.
+
+Other players should ignore the extra files and use the `.bmp` sheets.
+
+The default skin is an example. It imitates GTK 4's light Adwaita theme and is drawn in one
+SVG file, [`data/skins/adwaita/adwaita.svg`](data/skins/adwaita/adwaita.svg), with an
+`<svg id="…">` for each sheet. The build compiles it, and you can compile your own the same way:
+
+    data/skins/compile-skin.py my-skin.svg my-skin.wsz viscolor.txt pledit.txt
 
 ## Keys
 

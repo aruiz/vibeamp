@@ -4,6 +4,7 @@
 <gresources>
   <gresource prefix="/io/github/aruiz/Vibeamp">
     <file>style.css</file>
+    <file>skins/adwaita.wsz</file>
     <file preprocess="xml-stripblanks">ui/window.ui</file>
     <file preprocess="xml-stripblanks">ui/main-panel.ui</file>
     <file preprocess="xml-stripblanks">ui/equalizer-panel.ui</file>

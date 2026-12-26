@@ -3,7 +3,7 @@
      SPDX-License-Identifier: GPL-2.0-only -->
 <schemalist>
   <schema id="io.github.aruiz.Vibeamp" path="/io/github/aruiz/Vibeamp/">
-    <key name="skin" type="s"><default>''</default><summary>Path of the active skin; empty for the built-in one</summary></key>
+    <key name="skin" type="s"><default>''</default><summary>Path of the active skin; empty for the default one, or "purple" for the other built-in one</summary></key>
     <key name="scale" type="i"><range min="1" max="4"/><default>2</default><summary>Size of a skin pixel</summary></key>
     <key name="volume" type="d"><range min="0" max="100"/><default>80</default><summary>Volume in percent</summary></key>
     <key name="balance" type="d"><range min="-100" max="100"/><default>0</default><summary>Balance, negative for left</summary></key>

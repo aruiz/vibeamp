@@ -1,0 +1,5 @@
+[Text]
+Normal=#2E3436
+Current=#1B6ACB
+NormalBG=#FFFFFF
+SelectedBG=#C2DAF7

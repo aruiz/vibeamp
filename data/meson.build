@@ -3,9 +3,11 @@
 
 # Generates a template inside the build tree, next to where the bundle looks for it.
 subdir('ui')
+subdir('skins')
 
 gnome.compile_resources(app_id + '.data', app_id + '.data.gresource.xml',
   source_dir: [meson.current_build_dir(), meson.current_source_dir()],
+  dependencies: skins,
   gresource_bundle: true,
   install: true,
   install_dir: pkgdatadir,

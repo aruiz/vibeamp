@@ -16,6 +16,15 @@
   <launchable type="desktop-id">io.github.aruiz.Vibeamp.desktop</launchable>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.1.1" date="2026-12-26">
+      <description>
+        <ul>
+          <li>Skins are sharp at every size and monitor scale</li>
+          <li>Skins can include high-resolution sheets</li>
+          <li>New default skin in the style of GTK's Adwaita theme</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.0" date="2026-12-23"/>
   </releases>
 </component>
